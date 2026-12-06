@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05231b" />
+  <meta name="description" content="Al-Mizan Offline: Kamus Lintas Lapis, Kaidah Nahwu, Rujukan Nadhom Alfiyah Ibnu Malik, dan Ekosistem Tashrif Shorof Terpadu." />
+  <title>Al-Mizan • Kamus Lintas Lapis, Nahwu &amp; Alfiyah</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Utama -->
+    <header class="hero-header">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-top-row">
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              Al-Mizan • Offline
+            </span>
+            <button type="button" id="btn-kode-gandul" class="ghost-pill-btn" title="Panduan Kode Makna Gandul">
+              Kode Makna Gandul
+            </button>
+          </div>
+          <h1 class="hero-title">Kamus Lintas Lapis, Nahwu &amp; Alfiyah</h1>
+          <p class="hero-subtitle">
+            Pusat rujukan kosakata kitab kuning, kaidah i'rab, dan ekosistem tashrif shorof terpadu.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" id="btn-open-shorof" class="cta-shorof-btn">
+            <span>Buka Ekosistem Shorof</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="container main-content">
+      <!-- Panel Pencarian & Tab -->
+      <section class="search-panel" aria-label="Pencarian dan Kategori">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Cari lafaz Arab (العلم / الكتاب), makna gandul, atau kaidah nahwu..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" id="btn-clear-search" class="icon-action-btn hidden" aria-label="Hapus pencarian" title="Hapus">
+            ×
+          </button>
+          <button type="button" id="btn-toggle-keyboard" class="kbd-toggle-btn" aria-expanded="false" title="Papan Ketik Arab Mini">
+            <span class="arabic-kbd-glyph">ع</span>
+            <span class="kbd-toggle-label">Arab</span>
+          </button>
+        </div>
+
+        <!-- Keyboard Arab Mini Offline (untuk HP tanpa keyboard Arab) -->
+        <div id="arabic-keyboard" class="arabic-keyboard hidden" aria-label="Papan ketik huruf hijaiyah">
+          <div class="kbd-grid" id="kbd-grid"></div>
+        </div>
+
+        <!-- Tab Utama -->
+        <div class="tabs-row" role="tablist" aria-label="Kategori Rujukan">
+          <button type="button" role="tab" class="tab-pill active" data-tab="kamus" aria-selected="true">
+            Kamus Lintas Lapis (<span id="count-kamus">0</span>)
+          </button>
+          <button type="button" role="tab" class="tab-pill" data-tab="nahwu" aria-selected="false">
+            Kaidah Nahwu (<span id="count-nahwu">0</span>)
+          </button>
+          <button type="button" role="tab" class="tab-pill" data-tab="alfiyah" aria-selected="false">
+            Rujukan Alfiyah (<span id="count-alfiyah">0</span>)
+          </button>
+          <button type="button" role="tab" class="tab-pill" data-tab="saved" aria-selected="false">
+            Tersimpan (<span id="count-saved">0</span>)
+          </button>
+        </div>
+
+        <!-- Filter Lapis & Kalimah (khusus tab Kamus) -->
+        <div id="kamus-subfilters" class="subfilters-row">
+          <div class="filter-group" aria-label="Filter Lapis">
+            <button type="button" class="chip-filter active" data-lapis="all">Semua Lapis</button>
+            <button type="button" class="chip-filter" data-lapis="1">Lapis 1</button>
+            <button type="button" class="chip-filter" data-lapis="2">Lapis 2</button>
+            <button type="button" class="chip-filter" data-lapis="3">Lapis 3</button>
+          </div>
+          <div class="filter-group" aria-label="Filter Kalimah">
+            <button type="button" class="chip-filter active" data-kalimah="all">Semua</button>
+            <button type="button" class="chip-filter" data-kalimah="ISIM">Isim</button>
+            <button type="button" class="chip-filter" data-kalimah="FI'IL">Fi'il</button>
+            <button type="button" class="chip-filter" data-kalimah="HURUF">Huruf</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid Hasil -->
+      <section id="results-section" aria-live="polite">
+        <div id="cards-grid" class="cards-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-arab" dir="rtl">لَا يُوجَدُ</div>
+          <h2 class="empty-title">Data tidak ditemukan</h2>
+          <p class="empty-desc">Coba ubah kata kunci pencarian (Arab berharakat/gundul, makna gandul, atau istilah nahwu) atau reset filter.</p>
+          <button type="button" id="btn-reset-filters" class="reset-btn">Reset Pencarian &amp; Filter</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Ringkas -->
+    <footer class="app-footer container">
+      <span>Al-Mizan Offline • Siap pakai tanpa koneksi internet</span>
+    </footer>
+  </div>
+
+  <!-- Modal Detail Kamus Lintas Lapis -->
+  <div id="detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detail-word">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-badges" id="detail-badges"></div>
+        <button type="button" class="modal-close-btn" data-close-modal="detail-modal" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Ekosistem Shorof -->
+  <div id="shorof-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shorof-title">
+    <div class="modal-sheet modal-sheet-wide">
+      <div class="modal-header shorof-modal-header">
+        <div>
+          <span class="shorof-badge">Ekosistem Shorof Offline</span>
+          <h2 id="shorof-title" class="modal-title">Mesin Tashrif Ishtilahi &amp; Lughawi</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="shorof-modal" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="shorof-controls">
+          <div class="control-block">
+            <label for="shorof-root-input" class="control-label">Madah / Akar Kata (3 Huruf Arab)</label>
+            <div class="root-input-row">
+              <input type="text" id="shorof-root-input" class="root-input" dir="rtl" value="علم" maxlength="8" placeholder="contoh: علم / كتب" />
+              <button type="button" id="btn-generate-tashrif" class="primary-small-btn">Tashrif</button>
+            </div>
+            <div id="shorof-presets" class="presets-row"></div>
+          </div>
+
+          <div class="control-block">
+            <label for="shorof-wazan-select" class="control-label">Pilih Bab / Wazan Tashrif</label>
+            <select id="shorof-wazan-select" class="wazan-select"></select>
+            <div id="shorof-mauzun-hint" class="mauzun-hint"></div>
+          </div>
+        </div>
+
+        <div class="shorof-mode-tabs" role="tablist">
+          <button type="button" class="shorof-tab active" data-shorof-mode="ishtilahi">Tashrif Ishtilahi (Sighat)</button>
+          <button type="button" class="shorof-tab" data-shorof-mode="lughawi">Tashrif Lughawi (13 Dhamir)</button>
+        </div>
+
+        <div id="shorof-output" class="shorof-output"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Panduan Kode Makna Gandul -->
+  <div id="gandul-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gandul-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="gandul-title" class="modal-title">Panduan Kode Makna Gandul Pesantren</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="gandul-modal" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="gandul-intro">
+          Rumus makna gandul (ala kitab kuning Pegon) membantu mengidentifikasi kedudukan i'rab suatu kata langsung saat membaca teks Arab:
+        </p>
+        <div class="gandul-grid">
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">م</span><div><strong>Utawi</strong><span>Mubtada' (Pokok kalimat)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">خ</span><div><strong>Iku</strong><span>Khabar (Predikat / Penjelas)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">فا</span><div><strong>Sopo / Opo</strong><span>Fa'il (Subjek pelaku)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">نف</span><div><strong>Sopo / Opo (den...)</strong><span>Na'ibul Fa'il (Subjek pasif)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">مف</span><div><strong>Ing / Marang</strong><span>Maf'ul Bih (Objek penderita)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">ح</span><div><strong>Hale / Tingkahe</strong><span>Hal (Keadaan pelaku/objek)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">تم</span><div><strong>Apane / Perkarane</strong><span>Tamyiz (Penjelas dzat/nisbah)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">ج</span><div><strong>Kelawan / Ing dalem / Saking</strong><span>Jar Majrur</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">نع</span><div><strong>Kang / Sing</strong><span>Na'at / Shifah (Kata sifat)</span></div></div>
+          <div class="gandul-item"><span class="gandul-code" dir="rtl">عل</span><div><strong>Kerono</strong><span>Ta'lil / Maf'ul li-Ajlih</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Datasets & App Scripts (classic defer so works seamlessly via WebViewAssetLoader, HTTP, and file://) -->
+ <script defer src="data/dictionary.js"></script>
+<script defer src="data/nahwu.js"></script>
+<script defer src="data/alfiyah.js"></script>
+<script defer src="data/shorof.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

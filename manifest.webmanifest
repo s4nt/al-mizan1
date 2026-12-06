@@ -1,0 +1,10 @@
+{
+  "name": "Al-Mizan: Kamus Lintas Lapis, Nahwu & Alfiyah",
+  "short_name": "Al-Mizan",
+  "description": "Pusat rujukan kosakata kitab kuning, kaidah i'rab, dan ekosistem tashrif shorof terpadu secara offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05221a",
+  "theme_color": "#05221a",
+  "lang": "id"
+}
